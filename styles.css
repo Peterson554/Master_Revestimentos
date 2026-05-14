@@ -1,0 +1,724 @@
+/* =========================================================
+   VARIÁVEIS GLOBAIS
+   ---------------------------------------------------------
+   Aqui ficam as cores e sombras principais do projeto.
+   Alterando esses valores, você muda a identidade visual
+   do site inteiro com facilidade.
+   ========================================================= */
+:root {
+  --black: #08090a;
+  --graphite: #16191d;
+  --steel: #68717c;
+  --steel-light: #c8d0d8;
+  --ice: #f4f7f8;
+  --white: #ffffff;
+  --yellow: #f4b000;
+  --yellow-dark: #c58a00;
+  --line: rgba(255, 255, 255, 0.14);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+
+/* Reset básico para facilitar o controle de medidas. */
+* {
+  box-sizing: border-box;
+}
+
+/* Rolagem suave ao clicar nos links do menu. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Corpo geral do site: fonte, cor de fundo e cor do texto. */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ice);
+  color: var(--graphite);
+  letter-spacing: 0;
+}
+
+/* Grade sutil no fundo, criando textura técnica/industrial. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(8, 9, 10, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 9, 10, 0.03) 1px, transparent 1px);
+  background-size: 42px 42px;
+  z-index: 5;
+}
+
+/* Remove sublinhado padrão dos links e herda a cor do contexto. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================================
+   HEADER / CABEÇALHO FIXO
+   ---------------------------------------------------------
+   Fica preso no topo e contém logo, menu e botão orçamento.
+   ========================================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 18px clamp(18px, 4vw, 56px);
+  color: var(--white);
+  transition: background 220ms ease, border-color 220ms ease, padding 220ms ease;
+  border-bottom: 1px solid transparent;
+}
+
+/* Estado aplicado via JavaScript quando a página é rolada. */
+.site-header.is-scrolled {
+  padding-block: 0.5px;
+  background: rgba(8, 9, 10, 0.86);
+  border-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+
+/* Tamanho responsivo do logo. */
+.brand img {
+  display: block;
+  width: clamp(100px, 7vw, 178px);
+  height: auto;
+  filter: contrast(1.00) saturate(1.08) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Menu central de navegação. */
+.nav {
+  justify-self: center;
+  display: flex;
+  gap: clamp(100px, 100vw, 80px);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+}
+
+.nav a {
+  transition: color 180ms ease;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--white);
+}
+
+/* Botão de orçamento no canto direito do cabeçalho. */
+.header-action {
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  padding: 12px 16px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   HERO / PRIMEIRA DOBRA
+   ---------------------------------------------------------
+   Seção principal do site. Traz impacto visual, promessa
+   principal, texto institucional, botões e indicadores.
+   ========================================================= */
+.hero {
+  position: relative;
+  min-height: 10vh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  color: var(--white);
+  padding: 128px clamp(20px, 5vw, 76px) 150px;
+  background: var(--black);
+}
+
+/* Imagem de fundo industrial com parallax controlado pelo JS. */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/page\ principa.jpeg");
+  background-size: cover;
+  background-position: center;
+  transform: translateY(var(--parallax, 0));
+  filter: saturate(0.75) contrast(1.05);
+  opacity: 0.72;
+}
+
+/* Camada escura sobre o fundo para melhorar leitura dos textos. */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 9, 10, 0.96), rgba(8, 9, 10, 0.68) 45%, rgba(8, 9, 10, 0.16)),
+    linear-gradient(0deg, rgba(8, 9, 10, 0.9), transparent 48%),
+    repeating-linear-gradient(90deg, rgba(244, 176, 0, 0.12) 0 1px, transparent 1px 140px);
+}
+
+/* Conteúdo principal do Hero acima das camadas de fundo. */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+}
+
+/* Texto pequeno acima dos títulos, usado como categoria/chamada. */
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--yellow);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Evita que textos longos estourem o layout. */
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}
+
+/* Título principal de grande impacto visual. */
+h1 {
+  margin: 0;
+  max-width: 920px;
+  font-size: clamp(2.55rem, 6vw, 6.9rem);
+  line-height: 0.94;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* Títulos das seções do site. */
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 4.5rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+/* Subtítulos de cards e blocos internos. */
+h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Frase de apoio logo abaixo do título principal. */
+.hero-subtitle {
+  max-width: 720px;
+  margin: 26px 0 0;
+  color: var(--white);
+  font-size: clamp(1.05rem, 1.8vw, 1.44rem);
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+/* Parágrafos explicativos do Hero. */
+.hero-text {
+  max-width: 760px;
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+/* Agrupamento dos botões de ação. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+/* Estilo base compartilhado por todos os botões. */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50px;
+  padding: 15px 22px;
+  border: 1px solid transparent;
+  font-size: 0.83rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+}
+
+/* Botão principal amarelo, usado para conversão. */
+.btn-primary {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+/* Botão secundário com visual transparente. */
+.btn-secondary {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+/* Indicadores rápidos exibidos na parte inferior do Hero. */
+.hero-stats {
+  position: absolute;
+  right: clamp(20px, 5vw, 76px);
+  bottom: 28px;
+  left: clamp(20px, 5vw, 76px);
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  background: rgba(15, 17, 20, 0.58);
+  backdrop-filter: blur(16px);
+}
+
+.hero-stats div {
+  padding: 22px;
+  border-right: 1px solid var(--line);
+}
+
+.hero-stats div:last-child {
+  border-right: 0;
+}
+
+.hero-stats strong,
+.number-item strong {
+  display: block;
+  color: var(--yellow);
+  font-size: clamp(1.4rem, 2.4vw, 2.35rem);
+  line-height: 1;
+}
+
+.hero-stats span,
+.number-item span {
+  display: block;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+/* Espaçamento padrão para todas as seções internas. */
+.section {
+  padding: clamp(72px, 10vw, 138px) clamp(20px, 5vw, 76px);
+}
+
+/* Grid de duas colunas usado na seção Sobre. */
+.section-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) minmax(280px, 1.15fr);
+  gap: clamp(32px, 7vw, 96px);
+  align-items: start;
+}
+
+/* Bloco textual com linha amarela lateral para destaque. */
+.copy-block {
+  border-left: 4px solid var(--yellow);
+  padding-left: clamp(22px, 3vw, 42px);
+  color: #3b424a;
+}
+
+.copy-block p,
+.section-heading p,
+.product-card p,
+.segment-grid p,
+.final-cta p {
+  line-height: 1.72;
+}
+
+/* Seção escura com imagem de fundo, usada nos diferenciais. */
+.dark-section {
+  position: relative;
+  color: var(--white);
+  background:
+    linear-gradient(rgba(8, 9, 10, 0.9), rgba(8, 9, 10, 0.94)),
+    url(./assets/20260513_070411.jpg) center / cover fixed;
+}
+
+/* Cabeçalho padrão das seções: eyebrow + título + texto. */
+.section-heading {
+  max-width: 900px;
+  margin-bottom: 40px;
+}
+
+.section-heading p {
+  max-width: 760px;
+  color: #52606a;
+  font-size: 1.05rem;
+}
+
+.dark-section .section-heading p,
+.clients .section-heading p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Grids reutilizados para cards técnicos. */
+.feature-grid,
+.product-grid,
+.segment-grid,
+/* Grade de vantagens, com divisórias finas. */
+.advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Cards padrão com visual vidro/industrial. */
+.feature-card,
+.product-card,
+.segment-grid article {
+  min-height: 220px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+/* Ícone amarelo dos cards de diferenciais. */
+.feature-card .icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 26px;
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 900;
+}
+
+.feature-card p {
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+}
+
+/* Seção das linhas de revestimento com fundo claro. */
+.lines {
+  background:
+    linear-gradient(90deg, rgba(244, 176, 0, 0.1), transparent 30%),
+    var(--ice);
+}
+
+/* Card de produto/linha de revestimento. */
+.product-card {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid #dde3e8;
+  box-shadow: 0 18px 48px rgba(16, 21, 26, 0.08);
+}
+
+/* Nome da linha: COVERFLEX, COVERDUR, etc. */
+.product-card span {
+  color: var(--yellow-dark);
+  font-weight: 900;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.product-card h3 {
+  margin-top: 18px;
+  font-size: 1.42rem;
+  line-height: 1.15;
+}
+
+.product-card p {
+  color: #52606a;
+}
+
+.product-card small {
+  margin-top: auto;
+  color: var(--black);
+  font-weight: 800;
+}
+
+/* Seção escura para destacar as vantagens técnicas. */
+.advantages {
+  background: var(--graphite);
+  color: var(--white);
+}
+
+.compact {
+  max-width: 760px;
+}
+
+.advantage-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.advantage-grid div {
+  min-height: 150px;
+  padding: 24px;
+  background: var(--graphite);
+}
+
+.advantage-grid strong {
+  display: block;
+  color: var(--yellow);
+}
+
+.advantage-grid span {
+  display: block;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.55;
+}
+
+/* Seção dos segmentos atendidos pela Master. */
+.segments {
+  background: var(--white);
+}
+
+/* Grid específico para segmentos, usando 4 colunas no desktop. */
+.segment-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.segment-grid article {
+  min-height: 210px;
+  background: #f6f8f9;
+  border: 1px solid #dde3e8;
+  box-shadow: none;
+}
+
+.segment-grid article::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin-bottom: 22px;
+  background: var(--yellow);
+}
+
+/* Seção de clientes com fundo industrial escuro. */
+.clients {
+  overflow: hidden;
+  color: var(--white);
+  background:
+    linear-gradient(rgba(8, 9, 10, 0.88), rgba(8, 9, 10, 0.88)),
+    url("./assets/clientes.jpeg") center / cover;
+}
+
+/* Máscara que esconde o excesso do carrossel de nomes. */
+.logo-marquee {
+  overflow: hidden;
+  border-block: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Faixa animada que desliza horizontalmente com os clientes. */
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.logo-track span {
+  display: grid;
+  place-items: center;
+  min-width: 190px;
+  height: 92px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Animação do carrossel de clientes. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Faixa amarela com números de autoridade da empresa. */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.number-item {
+  min-height: 190px;
+  padding: clamp(24px, 4vw, 52px);
+  border-right: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+.number-item strong {
+  color: var(--black);
+}
+
+.number-item span {
+  color: rgba(0, 0, 0, 0.68);
+  font-weight: 900;
+}
+
+/* CTA final: última chamada para orçamento/WhatsApp. */
+.final-cta {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) auto;
+  gap: 32px;
+  align-items: center;
+  padding: clamp(72px, 9vw, 126px) clamp(20px, 5vw, 76px);
+  color: var(--white);
+  background:
+    linear-gradient(110deg, rgba(8, 9, 10, 0.96), rgba(8, 9, 10, 0.7)),
+    url("./assets/imagemfinal.jpeg") center / cover;
+}
+
+.final-cta h2 {
+  max-width: 760px;
+}
+
+.final-cta p {
+  max-width: 660px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Rodapé com logo, endereços e telefone. */
+.footer {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr auto;
+  gap: 28px;
+  padding: 42px clamp(20px, 5vw, 76px);
+  color: rgba(255, 255, 255, 0.72);
+  background: var(--black);
+}
+
+.footer strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.footer address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   RESPONSIVO — TABLETS E TELAS MÉDIAS
+   ========================================================= */
+@media (max-width: 980px) {
+  .site-header {
+    grid-template-columns: auto auto;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .header-action {
+    justify-self: end;
+  }
+
+  .section-grid,
+  .final-cta {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid,
+  .product-grid,
+  .advantage-grid,
+  .segment-grid,
+  .numbers,
+  .footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dark-section {
+    background-attachment: scroll;
+  }
+}
+
+/* =========================================================
+   RESPONSIVO — CELULARES
+   ========================================================= */
+@media (max-width: 640px) {
+  .site-header {
+    padding-inline: 16px;
+  }
+
+  .header-action {
+    display: none;
+  }
+
+  .hero {
+    min-height: 100vh;
+    padding: 108px 18px 220px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats div {
+    padding: 14px 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-stats div:last-child {
+    border-bottom: 0;
+  }
+
+  .section,
+  .final-cta {
+    padding-inline: 18px;
+  }
+
+  .feature-grid,
+  .product-grid,
+  .advantage-grid,
+  .segment-grid,
+  .numbers,
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card,
+  .product-card,
+  .segment-grid article {
+    min-height: auto;
+  }
+
+  .number-item,
+  .footer {
+    border-right: 0;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Respeita usuários que preferem reduzir animações. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
